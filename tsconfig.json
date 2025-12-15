@@ -1,0 +1,15 @@
+{
+    "compilerOptions": {
+      "target": "ES2020",              // modern JS features
+      "module": "CommonJS",            // compile to CommonJS
+      "rootDir": "src",                // source folder
+      "outDir": "dist",                // compiled output folder
+      "esModuleInterop": true,         // allow default imports from CJS modules
+      // "forceConsistentCasingInFileNames": true,
+      "strict": true,
+      "skipLibCheck": true
+    },
+    "include": ["src"],
+    "exclude": ["node_modules", "dist"]
+  }
+  

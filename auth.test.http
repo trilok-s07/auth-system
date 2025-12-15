@@ -1,0 +1,71 @@
+@baseUrl = http://localhost:5000/api/v1
+@email = testuser@example.com
+@password = pass@123
+
+### 1. Register a new user
+
+POST {{baseUrl}}/auth/signup
+Content-Type: application/json
+
+{
+    "email": "{{email}}",
+    "password": "{{password}}",
+    "name": "Test User"
+}
+
+### 2. Login (Should set cookies automatically in REST Client Jar)
+
+# @name login
+
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "{{email}}",
+    "password": "{{password}}"
+}
+
+### 3. Get Me (Test Access Token)
+
+GET {{baseUrl}}/auth/me
+Content-Type: application/json
+
+### 4. Refresh Token (Test Rotation)
+
+# Should return 200 OK and SET NEW COOKIES
+
+POST {{baseUrl}}/auth/refresh-token
+Content-Type: application/json
+
+### 5. Get Me Again (Test New Access Token)
+
+GET {{baseUrl}}/auth/me
+Content-Type: application/json
+
+### 6. Get Sessions (Check if only one is valid)
+
+GET {{baseUrl}}/auth/sessions
+Content-Type: application/json
+
+### 7. Logout (Should clear cookies)
+
+POST {{baseUrl}}/auth/logout
+Content-Type: application/json
+
+### 8. Get Me (Should Fail - 401)
+
+GET {{baseUrl}}/auth/me
+Content-Type: application/json
+
+### 9. Reuse Attack Simulation
+
+# To test this, you need to manually copy an OLD refresh token value
+# and paste it here in the Cookie header explicitly.
+
+POST {{baseUrl}}/auth/refresh-token
+#Cookie: refreshToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTM4MzY4YWNhMGJlZGI0MDI4YzdmNzAiLCJzaWQiOiI2OTNkYTgwZDY0OTk2NWU0MmU3NjYyMTUiLCJ0eXBlIjoicmVmcmVzaCIsImlhdCI6MTc2NTY0ODM5NywiZXhwIjoxNzY2MjUzMTk3fQ.Uo7IvS27lw6_q-kGXwLAo-0tIn_DVKDuOATSi4xiJas
+# Content-Type: application/json
+
+# {
+#     "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTM4MzY4YWNhMGJlZGI0MDI4YzdmNzAiLCJzaWQiOiI2OTNkYTgwZDY0OTk2NWU0MmU3NjYyMTUiLCJ0eXBlIjoicmVmcmVzaCIsImlhdCI6MTc2NTY0ODM5NywiZXhwIjoxNzY2MjUzMTk3fQ.Uo7IvS27lw6_q-kGXwLAo-0tIn_DVKDuOATSi4xiJas"
+# }
